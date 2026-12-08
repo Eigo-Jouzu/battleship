@@ -30,7 +30,7 @@ const ships = [
 const GRID_SIZE = 7;
 
 // Game state variables
-let gamePhase = "setup";
+let gamePhase = "setup"; // phases are "setup", "ready", "playing", "finished"
 let selectedShip = null;
 let isVertical = false;
 
