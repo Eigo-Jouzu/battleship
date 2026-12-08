@@ -2,6 +2,7 @@
 .table-corner,
 .label-col,
 .label-row {
+	touch-action: manipulation;
 	border-right: 2px solid black;
 	border-bottom: 2px solid black;
 }
@@ -110,6 +111,7 @@
 	min-width: 5rem;
 	min-height: 5rem;
 	margin-inline: auto;
+	touch-action: manipulation;
 }
 
 .button-ready {
