@@ -101,7 +101,7 @@ function selectPlayerCell() {
 		case "ready":
 			break;
 		case "playing": // If a ship is not selected but the game has started
-			receiveHit(this); // Check for a hit on player's ships and place the appropriate hit/miss marker on the player's board
+			receiveShot(this); // Check for a hit on player's ships and place the appropriate hit/miss marker on the player's board
 			break;
 	}
 }
@@ -142,7 +142,7 @@ function placeShip(cell) {
 }
 
 // Decide whether or not a hit was successful when a shot is fired
-function receiveHit(cell) {
+function receiveShot(cell) {
 	cell.classList.toggle("selected-player");
 }
 
