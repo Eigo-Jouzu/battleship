@@ -101,7 +101,11 @@ function selectPlayerCell() {
 		case "ready":
 			break; // If game state is Ready, do nothing
 		case "playing": // If a ship is not selected but the game has started
-			receiveShot(this); // Check for a hit on player's ships and place the appropriate hit/miss marker on the player's board
+			receiveShot(this); // Check for a shot on player's ships and place the appropriate hit/miss marker on the player's board
+			break;
+		case "finished": // If all ships are sunk on one person's board, the game ends
+			break;
+		default:
 			break;
 	}
 }
@@ -141,11 +145,6 @@ function placeShip(cell) {
 	updateReadyButton();
 }
 
-// Decide whether or not a hit was successful when a shot is fired
-function receiveShot(cell) {
-	cell.classList.toggle("selected-player");
-}
-
 // Finds the current cell when placing a ship
 // Takes the starting column number, starting row number, the current loop's `i`, and the game board's name as arguments
 // Checks for rotation so the cells are returned in the correct orientation 
@@ -164,12 +163,59 @@ function getShipCell(startRow, startCol, i, board) {
 	return selection;
 }
 
+// Decide whether or not a hit was successful when a shot is fired
+function receiveShot(cell) {
+	if (hasPeg(cell)) {
+		return;
+	}
+
+	const hasShip = cell.classList.contains("ship-placed");
+	const shipIndex = cell.dataset.shipIndex;
+
+	if (!hasShip) {
+		placePeg(cell, "miss");
+	} else {
+		placePeg(cell, "hit");
+		if (isShipSunk(shipIndex)) {
+			sinkShip(shipIndex);
+			if (allShipsSunk()) {
+				endGame();
+			}
+		}
+	}
+}
+
+// Places a "hit" or "miss" peg depending on the result of receiveShot()
+function placePeg(cell, result) {
+	cell.classList.add(result);
+}
+
+// Checks for a hit or miss peg on the current cell
+// Returns true or false
+function hasPeg(cell) {
+	return cell.classList.contains("hit") || cell.classList.contains("miss");
+}
+
+// Check to see if all cells of a ship have been hit
+function isShipSunk(index) {
+	return playerBoard.querySelector(`[data-ship-index="${index}"]:not(.hit)`) === null;
+}
+
+// Check to see if all ships have been sunk
+function allShipsSunk() {
+	return playerBoard.querySelector(".ship-placed:not(.hit)") === null;
+}
+
+// Changes the orientation of ships to be placed
+// Options are horizontal or vertical 
+// Defaults to horizontal
 function rotateShip() {
 	isVertical = !isVertical;
 	rotateButton.classList.toggle("vertical", isVertical);
 }
 
-// Remove the SELECTED ship from the tray, and reset the ship selection to nothing
+// Deselects the selected ship
+// Removes the selected ship from the tray by disabling it
 function markShipUsed() {
 	const shipUsed = shipyard.querySelector(".ship-selected");
 	shipUsed.classList.remove("ship-selected");
@@ -177,18 +223,26 @@ function markShipUsed() {
 	selectedShip = null;
 }
 
+// Clear the given cell from the board
+// Used by removeShip() to clear all cells of the selected ship
 function clearCell(shipPlaced) {
 	shipPlaced.classList.remove("ship-placed");
 	shipPlaced.removeAttribute("data-ship-index");
 }
 
+// Reset the board state
 function resetBoard() {
-	for (let i = 0; i <= (ships.length - 1); i++) {
+	if (gamePhase === "finished") {
+		location.reload();
+		return;
+	}
+	for (let i = 0; i < ships.length; i++) {
 		removeShip(i);
 	}
 }
 
-// Remove the SELECTED ship from the board, and set selectedShip back to "nothing"
+// Removes the ship with given index from the board
+// Calls restoreShip with the given index to return the ship to the tray
 function removeShip(index) {
 	const allShipsPlaced = playerBoard.querySelectorAll(`[data-ship-index="${index}"]`);
 	allShipsPlaced.forEach(clearCell);
@@ -196,16 +250,32 @@ function removeShip(index) {
 	restoreShip(index);
 }
 
+// Return ships on the board to the tray
+// Call updateReadyButton() to re-enable the Ready button if necessary
 function restoreShip(index) {
 	const shipUsed = shipyard.querySelector(`[data-ship-index="${index}"]`);
 	shipUsed.classList.remove("ship-used");
 	updateReadyButton();
 }
 
+// Sinks a ship
+// Calls forEach() on sinkCell() to sink all cells of a ship
+function sinkShip(index) {
+	const shipCells = playerBoard.querySelectorAll(`[data-ship-index="${index}"]`);
+	shipCells.forEach(sinkCell);
+}
+
+// Sinks a single ship cell
+// Called by sinkShip() with forEach() to sink an entire ship
+function sinkCell(cell) {
+	cell.classList.add("sunk");
+}
+
 // Mark locations of shots against opponent
 function selectOpponentCell() {
-	if (gamePhase === "setup") { return; }
-	this.classList.toggle("selected-opponent");
+	if (gamePhase === "playing") {
+		this.classList.toggle("selected-opponent");
+	}
 }
 
 function updateReadyButton() {
@@ -265,6 +335,13 @@ function selectShip() {
 			selectedShip = Number(this.dataset.shipIndex);
 		}
 	}
+}
+
+// Change to game over state
+// Re-enable reset button to allow resetting the game
+function endGame() {
+	resetButton.disabled = false;
+	gamePhase = "finished";
 }
 
 // Draw game boards
