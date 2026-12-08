@@ -99,7 +99,7 @@ function selectPlayerCell() {
 			}
 			break;
 		case "ready":
-			break;
+			break; // If game state is Ready, do nothing
 		case "playing": // If a ship is not selected but the game has started
 			receiveShot(this); // Check for a hit on player's ships and place the appropriate hit/miss marker on the player's board
 			break;
