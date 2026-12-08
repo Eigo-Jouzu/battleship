@@ -23,10 +23,6 @@
 	justify-content: flex-start;
 }
 
-.selected-player {
-	background-color: hsla(0, 59%, 41%, 0.75);
-}
-
 .selected-opponent {
 	background-color: hsla(268, 59%, 41%, 0.75);
 }
@@ -98,6 +94,10 @@
 
 .miss {
 	background-color: hsl(235, 40%, 83%);
+}
+
+.sunk {
+	background-color: hsl(245, 100%, 19%);
 }
 
 /* Buttons */
