@@ -222,7 +222,8 @@ function readyState() {
 	rotateButton.disabled = true;
 	resetButton.disabled = true;
 	readyButton.disabled = true;
-	gamePhase = "ready";
+	// gamePhase = "ready";
+	gamePhase = "playing";
 }
 
 // Draw shipyard
