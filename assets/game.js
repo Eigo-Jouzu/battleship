@@ -1,6 +1,30 @@
 // Game data
 // Column labels
-const people = ["Miku", "Kevin", "Bob", "Rina", "Becky", "Nene", "Takeru"];
+const grammar = "Does";
+const people = [
+	{
+		name: "Miku",
+		pronoun: "she"
+	}, {
+		name: "Kevin",
+		pronoun: "he"
+	}, {
+		name: "Bob",
+		pronoun: "he"
+	}, {
+		name: "Rina",
+		pronoun: "she"
+	}, {
+		name: "Becky",
+		pronoun: "she"
+	}, {
+		name: "Nene",
+		pronoun: "she"
+	}, {
+		name: "Takeru",
+		pronoun: "he"
+	}
+];
 // Row labels
 const actions = ["play ice hockey", "eat sushi", "sing enka", "like natto", "love Kyary Pamyu Pamyu", "read Harry Potter", "cook dinner every day"];
 // Ships
@@ -61,7 +85,7 @@ function buildBoard(board) {
 			if (row == 0 || col == 0) {
 				if (col > 0 && row == 0) {
 					div.classList.add("label-col");
-					div.textContent = "Does\n" + people[col - 1];
+					div.textContent = grammar + "\n" + people[col - 1].name;
 				} else if (row > 0 && col == 0) {
 					div.classList.add("label-row");
 					div.textContent = "... " + actions[row - 1] + "?";
