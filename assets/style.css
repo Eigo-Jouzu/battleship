@@ -1,0 +1,64 @@
+body {
+	font-family: 'Comic Sans MS', 'Comic Sans', Arial, Helvetica, sans-serif;
+}
+
+h1 {
+	font-size: 5rem;
+	font-weight: 800;
+	display: block;
+	text-align: center;
+	text-decoration: overline underline;
+	margin-bottom: 2rem;
+}
+
+.game-link {
+	color: #000000;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+}
+
+.game-button {
+	font-size: 3rem;
+	font-weight: 600;
+	display: block;
+	padding: 1rem;
+	margin-bottom: 2rem;
+	margin-inline: auto;
+	cursor: pointer;
+
+	&:hover {
+		color: #c1272d;
+		outline-color: #c1272d;
+	}
+}
+
+.home-link {
+	color: #000000;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+}
+
+.home-button {
+	font-size: 2rem;
+	font-weight: 600;
+	display: block;
+	padding: 1rem;
+	margin-bottom: 1rem;
+	cursor: pointer;
+	margin-inline: auto;
+
+	&:hover {
+		color: #c1272d;
+		outline-color: #c1272d;
+	}
+}
+
+.hero-icon {
+	display: block;
+	margin-inline: auto;
+	margin-bottom: 2rem;
+	width: 100%;
+	max-width: 256px;
+}
