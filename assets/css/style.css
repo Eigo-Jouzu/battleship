@@ -66,3 +66,24 @@ h1 {
 	width: 100%;
 	max-width: 256px;
 }
+
+.qr-container {
+	display: block;
+	width: fit-content;
+	margin-inline: auto;
+}
+
+.qr-caption {
+	margin: 0;
+	font-size: 1.3rem;
+	font-weight: 600;
+}
+
+.qr-code {
+	display: block;
+	margin-inline: auto;
+	max-width: 320px;
+	padding: 8px;
+	background: #fff;
+	box-shadow: 0 0 6px 3px rgba(0, 0, 0, 0.12);
+}

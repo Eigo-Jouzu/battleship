@@ -1,3 +1,8 @@
+function buildShareUrl() {
+    const base = new URL("game.html", window.location.href)
+    return base;
+}
+
 let qrCode = null;
 
 function drawQrCode() {
@@ -9,3 +14,14 @@ function drawQrCode() {
         qrCode.makeCode(url);
     }
 }
+
+async function init() {
+    try {
+        drawQrCode();
+    } catch (error) {
+        console.error(error);
+        titleElement.textContent = "Couldn't create QR code: " + error.message;
+    }
+}
+
+init();
