@@ -51,7 +51,8 @@ body {
 .board-name-opponent {
 	text-align: center;
 	font-size: 2rem;
-	margin: 0.5rem 0;
+	margin: 0 0 0.5rem 0;
+	text-decoration: underline;
 }
 
 .board.opponent.hidden {
