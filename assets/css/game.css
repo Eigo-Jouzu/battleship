@@ -110,6 +110,9 @@ body {
 .button-ready,
 .button-reset,
 .button-rotate {
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	border-radius: 50%;
 	padding: 0.5rem;
 	min-width: 5rem;
@@ -165,6 +168,4 @@ body {
 	padding-top: 0.5rem;
 	display: flex;
 	gap: 3rem;
-	align-items: center;
-	justify-content: center;
 }
