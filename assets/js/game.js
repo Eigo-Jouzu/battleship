@@ -1,6 +1,9 @@
 // Game data
 // Column labels
-const grammar = ["Does", "Doesn't"];
+const grammar = [
+	{ positive: "Does" },
+	{ negative: "Doesn't" }
+];
 const people = [
 	{
 		name: "Miku",
@@ -86,7 +89,7 @@ function buildBoard(board) {
 			if (row == 0 || col == 0) {
 				if (col > 0 && row == 0) {
 					div.classList.add("label-col");
-					div.textContent = grammar[0] + "\n" + people[col - 1].name;
+					div.textContent = grammar.positive + "\n" + people[col - 1].name;
 				} else if (row > 0 && col == 0) {
 					div.classList.add("label-row");
 					div.textContent = "... " + actions[row - 1] + "?";
