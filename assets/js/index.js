@@ -15,12 +15,13 @@ function drawQrCode() {
     }
 }
 
-async function init() {
+function init() {
+    const qrCaption = document.querySelector(".qr-caption");
     try {
         drawQrCode();
     } catch (error) {
         console.error(error);
-        titleElement.textContent = "Couldn't create QR code: " + error.message;
+        qrCaption.textContent = "Couldn't create QR code: " + error.message;
     }
 }
 
