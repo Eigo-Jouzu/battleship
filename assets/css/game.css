@@ -153,11 +153,11 @@ body {
 	>img {
 		padding: 0.5rem 0.4rem 0 0.5rem;
 		transform: rotate(90deg);
-		transition: transform 0.3s;
+		transition: transform 0.2s;
 
 		&.vertical {
 			transform: rotate(180deg);
-			transition: transform 0.3s;
+			transition: transform 0.2s;
 		}
 	}
 }
