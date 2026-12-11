@@ -1,5 +1,5 @@
 function buildShareUrl() {
-    const base = new URL("game.html", window.location.href)
+    const base = new URL("game.html", window.location.href);
     return base;
 }
 
@@ -9,7 +9,7 @@ function drawQrCode() {
     if (typeof QRCode === "undefined") return;
     const url = buildShareUrl();
     if (qrCode === null) {
-        qrCode = new QRCode(document.querySelector(".qr-code"), { text: url, width: 320, height: 320 });
+        qrCode = new QRCode(document.querySelector(".qr-code"), { text: url.toString(), width: 320, height: 320 });
     } else {
         qrCode.makeCode(url);
     }
