@@ -6,9 +6,11 @@ h1 {
 	font-size: 5rem;
 	font-weight: 800;
 	display: block;
-	text-align: center;
-	text-decoration: overline underline;
+	margin-inline: auto;
 	margin-bottom: 0.5rem;
+	width: fit-content;
+	border-top: #000000 dashed 5px;
+	border-bottom: #000000 dashed 5px;
 }
 
 .game-link {
