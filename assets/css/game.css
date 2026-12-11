@@ -144,12 +144,7 @@ body {
 }
 
 .button-rotate {
-	transform: rotate(90deg);
 	background-color: rgb(41, 139, 230);
-
-	&.vertical {
-		transform: rotate(0deg);
-	}
 
 	&:disabled {
 		background-color: rgb(128, 128, 128);
@@ -157,6 +152,11 @@ body {
 
 	>img {
 		padding: 0.5rem 0.4rem 0 0.5rem;
+		transform: rotate(90deg);
+
+		&.vertical {
+			transform: rotate(0deg);
+		}
 	}
 }
 

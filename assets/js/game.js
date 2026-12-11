@@ -235,7 +235,7 @@ function allShipsSunk() {
 // Defaults to horizontal
 function rotateShip() {
 	isVertical = !isVertical;
-	rotateButton.classList.toggle("vertical", isVertical);
+	rotateButton.querySelector(":scope > img").classList.toggle("vertical", isVertical);
 }
 
 // Deselects the selected ship
