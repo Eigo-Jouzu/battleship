@@ -8,7 +8,7 @@ h1 {
 	display: block;
 	text-align: center;
 	text-decoration: overline underline;
-	margin-bottom: 2rem;
+	margin-bottom: 0.5rem;
 }
 
 .game-link {
@@ -23,7 +23,7 @@ h1 {
 	font-size: 3rem;
 	font-weight: 600;
 	display: block;
-	padding: 1rem;
+	padding: 0.25rem;
 	margin-bottom: 2rem;
 	margin-inline: auto;
 	cursor: pointer;
@@ -43,7 +43,7 @@ h1 {
 
 .home-button {
 	color: #000000;
-	font-size: 2rem;
+	font-size: 0.5rem;
 	font-weight: 600;
 	display: block;
 	padding: 1rem;
@@ -60,7 +60,7 @@ h1 {
 .hero-icon {
 	display: block;
 	margin-inline: auto;
-	margin-bottom: 2rem;
+	margin-bottom: 0.5rem;
 	width: 100%;
 	max-width: 256px;
 }
