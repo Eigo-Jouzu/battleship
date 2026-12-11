@@ -1,5 +1,5 @@
 body {
-	font-family: 'Comic Sans MS', 'Comic Sans', Arial, Helvetica, sans-serif;
+	font-family: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', Arial, Helvetica, sans-serif;
 }
 
 .cell,
@@ -110,8 +110,7 @@ body {
 .button-rotate {
 	color: #000000;
 	border-radius: 50%;
-	font-size: 3rem;
-	font-weight: 900;
+	padding: 0.5rem;
 	min-width: 5rem;
 	min-height: 5rem;
 	margin-inline: auto;
