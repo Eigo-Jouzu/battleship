@@ -68,6 +68,7 @@ const opponentBoard = document.querySelector(".opponent");
 const rotateButton = document.querySelector(".button-rotate");
 const resetButton = document.querySelector(".button-reset");
 const readyButton = document.querySelector(".button-ready");
+const rotateIcon = rotateButton.querySelector("img");
 
 function setUpButtons() {
 	rotateButton.addEventListener("click", rotateShip);
@@ -235,7 +236,7 @@ function allShipsSunk() {
 // Defaults to horizontal
 function rotateShip() {
 	isVertical = !isVertical;
-	rotateButton.querySelector("img").classList.toggle("vertical", isVertical);
+	rotateIcon.classList.toggle("vertical", isVertical);
 }
 
 // Deselects the selected ship
