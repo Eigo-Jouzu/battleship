@@ -123,6 +123,10 @@ body {
 	&:disabled {
 		background-color: rgb(128, 128, 128);
 	}
+
+	>img {
+		padding: 0.4rem 0.2rem 0 0.4rem;
+	}
 }
 
 .button-reset {
@@ -130,6 +134,10 @@ body {
 
 	&:disabled {
 		background-color: rgb(128, 128, 128);
+	}
+
+	>img {
+		padding: 0.4rem 0.2rem 0 0.4rem;
 	}
 }
 
@@ -143,6 +151,10 @@ body {
 
 	&:disabled {
 		background-color: rgb(128, 128, 128);
+	}
+
+	>img {
+		padding: 0.5rem 0.4rem 0 0.5rem;
 	}
 }
 
