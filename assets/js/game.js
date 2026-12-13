@@ -1,9 +1,10 @@
 // Game data
 // Column labels
-const grammar = [
-	{ positive: "Does" },
-	{ negative: "Doesn't" }
-];
+const grammar =
+{
+	positive: "Does",
+	negative: "Doesn't"
+};
 const people = [
 	{
 		name: "Miku",
