@@ -193,6 +193,7 @@ html {
 		transition: transform 0.2s;
 
 		&.vertical {
+			/* SVG icon needs +10deg to look correct when vertical */
 			transform: rotate(100deg);
 			transition: transform 0.2s;
 		}
