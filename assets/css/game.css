@@ -65,6 +65,25 @@ html {
 	display: none;
 }
 
+.message-box {
+	display: block;
+	background-color: beige;
+	padding: 1rem;
+	margin-inline: auto;
+
+
+	&.hidden {
+		display: none;
+	}
+}
+
+.message-text {
+	font-size: 1.5rem;
+	font-weight: 600;
+	display: block;
+	text-align: center;
+}
+
 .shipyard {
 	display: flex;
 	flex-wrap: wrap;
@@ -112,6 +131,16 @@ html {
 }
 
 /* Buttons */
+.button-wrapper {
+	padding-top: 0.5rem;
+	display: flex;
+	gap: 3rem;
+
+	&.hidden {
+		display: none;
+	}
+}
+
 .button-ready,
 .button-reset,
 .button-rotate {

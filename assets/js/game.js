@@ -68,6 +68,9 @@ const shipyard = document.querySelector(".shipyard");
 const playerBoard = document.querySelector(".player");
 const opponentBoard = document.querySelector(".opponent");
 const resetModal = document.getElementById("reset-dialog");
+const buttonWrapper = document.querySelector(".button-wrapper");
+const messageBox = document.querySelector(".message-box");
+const messageText = document.querySelector(".message-text");
 
 // Buttons
 const rotateButton = document.querySelector(".button-rotate");
@@ -215,18 +218,27 @@ function receiveShot(cell) {
 
 	const hasShip = cell.classList.contains("ship-placed");
 	const shipIndex = cell.dataset.shipIndex;
+	const person = people[Number(cell.dataset.col) - 1].pronoun;
 
 	if (!hasShip) {
 		placePeg(cell, "miss");
+		showMessage("No, " + person + " " + grammar.negative.toLowerCase() + "!");
 	} else {
 		placePeg(cell, "hit");
+		showMessage("Yes, " + person + " " + grammar.positive.toLowerCase() + "!");
 		if (isShipSunk(shipIndex)) {
 			sinkShip(shipIndex);
+			setTimeout(() => showMessage("You sank my " + ships[shipIndex].name + "!"), 1000);
 			if (allShipsSunk()) {
 				endGame();
+				setTimeout(() => showMessage("You sank all my ships!"), 3500);
 			}
 		}
 	}
+}
+
+function showMessage(text) {
+	messageText.textContent = text;
 }
 
 // Places a "hit" or "miss" peg depending on the result of receiveShot()
@@ -341,8 +353,12 @@ function readyState() {
 	rotateButton.disabled = true;
 	resetButton.disabled = true;
 	readyButton.disabled = true;
+	buttonWrapper.classList.add("hidden");
 	// gamePhase = "ready";
 	gamePhase = "playing";
+	rotateButton.hidden = true;
+	readyButton.hidden = true;
+	messageBox.classList.remove("hidden");
 }
 
 // Draw shipyard
