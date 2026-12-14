@@ -58,8 +58,10 @@ html {
 .board-name-opponent {
 	text-align: center;
 	font-size: 2rem;
-	margin: 0 0 0.5rem 0;
-	text-decoration: underline;
+	margin: 0 0 0.3rem 0;
+	margin-inline: auto;
+	width: fit-content;
+	border-bottom: 3px solid black;
 }
 
 .board.opponent.hidden {
