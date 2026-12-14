@@ -351,11 +351,15 @@ function readyState() {
 	opponentBoard.classList.remove("hidden");
 	opponentBoardTitle.textContent = "Opponent's Game Board";
 	rotateButton.disabled = true;
-	resetButton.disabled = true;
 	readyButton.disabled = true;
 	buttonWrapper.classList.add("hidden");
-	// gamePhase = "ready";
+	gamePhase = "ready";
+	startGame();
+}
+
+function startGame() {
 	gamePhase = "playing";
+	resetButton.disabled = true;
 	rotateButton.hidden = true;
 	readyButton.hidden = true;
 	messageBox.classList.remove("hidden");
