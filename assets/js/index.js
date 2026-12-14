@@ -6,7 +6,9 @@ function buildShareUrl() {
 let qrCode = null;
 
 function drawQrCode() {
-    if (typeof QRCode === "undefined") return;
+    if (typeof QRCode === "undefined") {
+        throw new Error("QRCode is undefined");
+    }
     const url = buildShareUrl();
     if (qrCode === null) {
         qrCode = new QRCode(document.querySelector(".qr-code"), { text: url, width: 320, height: 320 });
