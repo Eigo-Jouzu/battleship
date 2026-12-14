@@ -1,5 +1,6 @@
 body {
 	font-family: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', Arial, Helvetica, sans-serif;
+	color: #000000;
 	margin: 0;
 }
 
@@ -196,6 +197,7 @@ html {
 	}
 }
 
+/* Reset modal */
 #reset-dialog {
 	padding: 0;
 	transition:
