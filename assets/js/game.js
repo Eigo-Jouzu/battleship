@@ -67,17 +67,32 @@ const boards = document.querySelectorAll(".board");
 const shipyard = document.querySelector(".shipyard");
 const playerBoard = document.querySelector(".player");
 const opponentBoard = document.querySelector(".opponent");
+const resetModal = document.getElementById("reset-dialog");
 
 // Buttons
 const rotateButton = document.querySelector(".button-rotate");
 const resetButton = document.querySelector(".button-reset");
 const readyButton = document.querySelector(".button-ready");
+const confirmButton = document.querySelector(".button-confirm");
+const cancelButton = document.querySelector(".button-cancel");
 const rotateIcon = rotateButton.querySelector("img");
 
 function setUpButtons() {
+	// Toggle ship rotation (horizontal/vertical)
 	rotateButton.addEventListener("click", rotateShip);
-	resetButton.addEventListener("click", resetBoard);
+	// Show reset modal
+	resetButton.addEventListener("click", showResetModal);
+	// Change game state to "ready"
 	readyButton.addEventListener("click", readyState);
+}
+
+function setUpModalButtons() {
+	// Reset when "Yes" button is clicked
+	confirmButton.addEventListener("click", () => { resetBoard(); resetModal.close() });
+	// Don't reset when "No" button is clicked
+	cancelButton.addEventListener("click", () => { resetModal.close() });
+	// Close when clicking outside the modal box
+	resetModal.addEventListener("click", function (e) { if (e.target === resetModal) { resetModal.close(); } });
 }
 
 // Construct game board
@@ -259,6 +274,11 @@ function clearCell(shipPlaced) {
 	shipPlaced.removeAttribute("data-ship-index");
 }
 
+// Shows a modal asking for reset confirmation
+function showResetModal() {
+	resetModal.showModal();
+}
+
 // Reset the board state
 function resetBoard() {
 	if (gamePhase === "finished") {
@@ -379,5 +399,6 @@ boards.forEach(buildBoard);
 buildShipyard(shipyard);
 // Draw buttons with default settings
 setUpButtons();
+setUpModalButtons();
 // Enable Ready button if all ships have been placed on the board
 updateReadyButton();

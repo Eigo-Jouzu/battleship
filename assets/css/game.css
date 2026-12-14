@@ -122,7 +122,8 @@ html {
 	touch-action: manipulation;
 }
 
-.button-ready {
+.button-ready,
+.button-confirm {
 	background-color: rgb(0, 128, 0);
 
 	&:disabled {
@@ -134,7 +135,8 @@ html {
 	}
 }
 
-.button-reset {
+.button-reset,
+.button-cancel {
 	background-color: rgb(206, 26, 26);
 
 	&:disabled {
@@ -164,8 +166,78 @@ html {
 	}
 }
 
-.button-wrapper {
-	padding-top: 0.5rem;
+#reset-dialog {
+	padding: 0;
+	transition:
+		opacity 0.1s ease,
+		transform 0.1s ease,
+		display 0.1s allow-discrete,
+		overlay 0.1s allow-discrete;
+
+	&::backdrop {
+		background-color: rgba(28, 28, 28, 0.6);
+		transition:
+			background-color 0.1s ease,
+			overlay 0.1s allow-discrete,
+			display 0.1s allow-discrete;
+	}
+
+	&[open] {
+		opacity: 1;
+		transform: scale(1);
+	}
+
+	&[open]::backdrop {
+		background-color: rgba(28, 28, 28, 0.6);
+	}
+
+	&:not([open]) {
+		opacity: 0;
+		transform: scale(0);
+	}
+}
+
+@starting-style {
+	#reset-dialog[open] {
+		opacity: 0;
+		transform: scale(0);
+	}
+
+	#reset-dialog[open]::backdrop {
+		background-color: rgb(0 0 0 / 0);
+	}
+}
+
+.reset-modal {
+	padding: 1rem;
+}
+
+.reset-modal-text {
+	font-size: 1.5rem;
+	font-weight: 600;
+	display: block;
+	text-align: center;
+	margin: 1rem;
+
+	>p {
+		margin: 0;
+	}
+}
+
+.reset-modal-button-wrapper {
+	padding: 0.5rem 0;
+	margin: 1rem;
 	display: flex;
+	justify-content: center;
+	align-content: center;
+	gap: 5rem;
+}
+
+.button-confirm,
+.button-cancel {
+	font-size: 1.5rem;
+	font-weight: 600;
+	padding: 0.5rem 1rem;
+	border-radius: 10%;
 	gap: 3rem;
 }
