@@ -269,5 +269,17 @@ html {
 	font-weight: 600;
 	padding: 0.5rem 1rem;
 	border-radius: 10%;
-	gap: 3rem;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+	#reset-dialog,
+	#reset-dialog::backdrop,
+	.button-rotate>img,
+	.button-rotate>img.vertical,
+	.message-box,
+	.message-text {
+		transition-duration: 0.01s;
+	}
 }
