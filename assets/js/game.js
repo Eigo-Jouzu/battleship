@@ -405,8 +405,14 @@ function selectShip() {
 // Change to game over state
 // Re-enable reset button to allow resetting the game
 function endGame() {
-	resetButton.disabled = false;
 	gamePhase = "finished";
+	setTimeout(endPhase, 7500);
+}
+
+function endPhase() {
+	messageBox.classList.add("hidden");
+	buttonWrapper.classList.remove("hidden");
+	resetButton.disabled = false;
 }
 
 // Draw game boards
