@@ -2,6 +2,11 @@ body {
 	font-family: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', Arial, Helvetica, sans-serif;
 }
 
+body,
+html {
+	overscroll-behavior: none;
+}
+
 .cell,
 .table-corner,
 .label-col,
