@@ -155,11 +155,10 @@ html {
 
 	>img {
 		display: block;
-		transform: rotate(90deg);
 		transition: transform 0.2s;
 
 		&.vertical {
-			transform: rotate(180deg);
+			transform: rotate(100deg);
 			transition: transform 0.2s;
 		}
 	}
