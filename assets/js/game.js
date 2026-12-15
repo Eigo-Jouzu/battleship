@@ -267,6 +267,7 @@ function allShipsSunk() {
 // Defaults to horizontal
 function rotateShip() {
 	isVertical = !isVertical;
+	shipyard.classList.toggle("vertical", isVertical);
 	rotateIcon.classList.toggle("vertical", isVertical);
 }
 
