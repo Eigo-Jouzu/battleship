@@ -176,6 +176,16 @@ html {
 	}
 }
 
+.button-reset {
+	opacity: 1;
+	transition-duration: 0.3s;
+
+	&.hidden {
+		opacity: 0;
+		pointer-events: none;
+	}
+}
+
 .button-reset,
 .button-cancel {
 	background-color: rgb(206, 26, 26);
@@ -291,6 +301,7 @@ html {
 	#reset-dialog::backdrop,
 	.button-rotate>img,
 	.button-rotate>img.vertical,
+	.button-reset,
 	.message-box,
 	.message-text {
 		transition-duration: 0.01s;

@@ -68,7 +68,6 @@ const shipyard = document.querySelector(".shipyard");
 const playerBoard = document.querySelector(".player");
 const opponentBoard = document.querySelector(".opponent");
 const resetModal = document.getElementById("reset-dialog");
-const buttonWrapper = document.querySelector(".button-wrapper");
 const messageBox = document.querySelector(".message-box");
 const messageText = document.querySelector(".message-text");
 
@@ -353,7 +352,6 @@ function readyState() {
 	opponentBoardTitle.textContent = "Opponent's Game Board";
 	rotateButton.disabled = true;
 	readyButton.disabled = true;
-	buttonWrapper.classList.add("hidden");
 	gamePhase = "ready";
 	startGame();
 }
@@ -361,6 +359,7 @@ function readyState() {
 function startGame() {
 	gamePhase = "playing";
 	resetButton.disabled = true;
+	resetButton.classList.add("hidden");
 	rotateButton.hidden = true;
 	readyButton.hidden = true;
 	messageBox.classList.remove("hidden");
@@ -416,8 +415,8 @@ function endGame() {
 
 function endPhase() {
 	messageBox.classList.add("hidden");
-	buttonWrapper.classList.remove("hidden");
 	resetButton.disabled = false;
+	resetButton.classList.remove("hidden");
 }
 
 // Draw game boards
