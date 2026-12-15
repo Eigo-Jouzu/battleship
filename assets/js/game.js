@@ -218,14 +218,14 @@ function receiveShot(cell) {
 
 	const hasShip = cell.classList.contains("ship-placed");
 	const shipIndex = cell.dataset.shipIndex;
-	const person = people[Number(cell.dataset.col) - 1].pronoun;
+	const pronoun = people[Number(cell.dataset.col) - 1].pronoun;
 
 	if (!hasShip) {
 		placePeg(cell, "miss");
-		showMessage("No, " + person + " " + grammar.negative.toLowerCase() + "!");
+		showMessage("No, " + pronoun + " " + grammar.negative.toLowerCase() + "!");
 	} else {
 		placePeg(cell, "hit");
-		showMessage("Yes, " + person + " " + grammar.positive.toLowerCase() + "!");
+		showMessage("Yes, " + pronoun + " " + grammar.positive.toLowerCase() + "!");
 		if (isShipSunk(shipIndex)) {
 			sinkShip(shipIndex);
 			setTimeout(() => showMessage("You sank my " + ships[shipIndex].name + "!"), 1000);
