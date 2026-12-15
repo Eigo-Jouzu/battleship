@@ -9,6 +9,7 @@ html {
 	overscroll-behavior: none;
 }
 
+/* Tables */
 .cell,
 .table-corner,
 .label-col,
@@ -35,10 +36,7 @@ html {
 	justify-content: flex-start;
 }
 
-.selected-opponent {
-	background-color: hsla(268, 59%, 41%, 0.75);
-}
-
+/* Boards */
 .boards {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
@@ -87,6 +85,7 @@ html {
 	text-align: center;
 }
 
+/* Ships */
 .shipyard {
 	display: flex;
 	flex-wrap: wrap;
@@ -125,6 +124,7 @@ html {
 	pointer-events: none;
 }
 
+/* Markers */
 .hit {
 	background-color: hsla(0, 59%, 41%, 0.75);
 }
@@ -135,6 +135,10 @@ html {
 
 .sunk {
 	background-color: hsl(245, 100%, 19%);
+}
+
+.selected-opponent {
+	background-color: hsla(268, 59%, 41%, 0.75);
 }
 
 /* Buttons */
