@@ -136,82 +136,75 @@ html {
 
 .button-ready,
 .button-reset,
-.button-rotate {
-	border-radius: 50%;
-	padding: 0.5rem;
-	min-width: 5rem;
-	min-height: 5rem;
-	margin-inline: auto;
-	touch-action: manipulation;
-	border: #000000 solid 2px;
-
-	>img {
-		color: #000000;
-	}
-
-	&:active {
-		opacity: 0.7;
-	}
-}
-
-.button-ready,
-.button-confirm {
-	background-color: rgb(0, 128, 0);
-
-	&:disabled {
-		background-color: rgb(128, 128, 128);
-	}
-
-	>img {
-		display: block;
-	}
-}
-
-.button-reset {
+.button-rotate,
+.button-confirm,
+.button-cancel {
 	opacity: 1;
-	transition-duration: 0.3s;
+	color: #000000;
+	border: #000000 solid 2px;
+	touch-action: manipulation;
+	box-shadow: 0 5px #999;
+	transition-duration: 0.1s;
 
 	&.hidden {
 		opacity: 0;
 		pointer-events: none;
 	}
-}
 
-.button-reset,
-.button-cancel {
-	background-color: rgb(206, 26, 26);
-
-	&:disabled {
-		background-color: rgb(128, 128, 128);
+	&:active:not(:disabled) {
+		filter: brightness(90%);
+		box-shadow: 0 2.5px #666;
+		transform: translateY(2.5px);
 	}
-}
-
-.button-confirm,
-.button-cancel {
-	color: #000000;
-	border: #000000 solid 2px;
-
-	&:active {
-		opacity: 0.7;
-	}
-}
-
-.button-rotate {
-	background-color: rgb(41, 139, 230);
 
 	&:disabled {
 		background-color: rgb(128, 128, 128);
 	}
 
 	>img {
+		color: #000000;
+	}
+}
+
+.button-ready,
+.button-reset,
+.button-rotate {
+	padding: 0.5rem;
+	min-width: 5rem;
+	min-height: 5rem;
+	margin-inline: auto;
+	border-radius: 50%;
+}
+
+.button-ready,
+.button-confirm {
+	background-color: rgb(0, 164, 0);
+}
+
+.button-reset,
+.button-cancel {
+	background-color: rgb(206, 26, 26);
+}
+
+.button-rotate {
+	background-color: rgb(41, 139, 230);
+
+	>img {
 		transition: transform 0.2s;
 
 		&.vertical {
-			/* SVG icon needs +10deg to look correct when vertical */
-			transform: rotate(100deg);
+			transform: rotate(90deg);
 			transition: transform 0.2s;
 		}
 	}
+}
+
+.button-confirm,
+.button-cancel {
+	font-size: 1.5rem;
+	font-weight: 600;
+	padding: 0.5rem 1rem;
+	border-radius: 10%;
 }
 
 /* Reset modal */
@@ -280,14 +273,6 @@ html {
 	justify-content: center;
 	align-content: center;
 	gap: 5rem;
-}
-
-.button-confirm,
-.button-cancel {
-	font-size: 1.5rem;
-	font-weight: 600;
-	padding: 0.5rem 1rem;
-	border-radius: 10%;
 }
 
 /* Message Box */
