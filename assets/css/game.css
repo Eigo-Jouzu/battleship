@@ -297,7 +297,7 @@ html {
 .message-log {
 	padding: 0.6rem;
 	overflow-y: auto;
-	height: 6rem;
+	height: 4.5rem;
 	width: 350px;
 	max-width: 100%;
 	overscroll-behavior: contain;
