@@ -300,6 +300,7 @@ html {
 	justify-self: end;
 	background-color: beige;
 	border: rgba(128, 128, 128, 0.7) solid 0.2rem;
+	border-radius: 0.3rem;
 	box-shadow: 0 0 0.5rem;
 	grid-column: 1;
 
