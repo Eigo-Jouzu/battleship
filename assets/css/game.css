@@ -66,23 +66,11 @@ html {
 	display: none;
 }
 
-.message-box {
-	display: block;
-	background-color: beige;
-	padding: 1rem;
-	margin-inline: auto;
-
-
-	&.hidden {
-		display: none;
-	}
-}
-
-.message-text {
-	font-size: 1.5rem;
-	font-weight: 600;
-	display: block;
-	text-align: center;
+.controls-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	column-gap: 2rem;
+	align-items: start;
 }
 
 /* Ships */
@@ -145,11 +133,9 @@ html {
 .button-wrapper {
 	padding-top: 0.5rem;
 	display: flex;
+	justify-content: center;
 	gap: 3rem;
-
-	&.hidden {
-		display: none;
-	}
+	grid-column: 2;
 }
 
 .button-ready,
