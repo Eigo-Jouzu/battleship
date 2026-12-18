@@ -3,6 +3,7 @@ body {
 	color: #000000;
 	margin: 0.1rem;
 	-webkit-tap-highlight-color: transparent;
+	user-select: none
 }
 
 body,
@@ -89,6 +90,7 @@ html {
 .ship {
 	display: flex;
 	margin-inline: auto;
+	cursor: pointer;
 }
 
 .shipyard.vertical .ship {
@@ -96,7 +98,6 @@ html {
 }
 
 .ship-square {
-	background-color: hsla(0, 0%, 0%, 0.75);
 	height: 3.5rem;
 	width: 3.5rem;
 }
@@ -146,6 +147,7 @@ html {
 	border: #000000 solid 2px;
 	box-shadow: 0 5px #999;
 	transition-duration: 0.1s;
+	touch-action: manipulation;
 
 	&.hidden {
 		opacity: 0;
@@ -164,6 +166,10 @@ html {
 
 	>img {
 		color: #000000;
+		pointer-events: none;
+		-webkit-touch-callout: none;
+		-webkit-user-select: none;
+		user-select: none;
 	}
 }
 
