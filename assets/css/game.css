@@ -2,6 +2,7 @@ body {
 	font-family: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', Arial, Helvetica, sans-serif;
 	color: #000000;
 	margin: 0.1rem;
+	-webkit-tap-highlight-color: transparent;
 }
 
 body,
