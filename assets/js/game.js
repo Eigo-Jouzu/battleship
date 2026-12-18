@@ -69,7 +69,7 @@ const playerBoard = document.querySelector(".player");
 const opponentBoard = document.querySelector(".opponent");
 const resetModal = document.getElementById("reset-dialog");
 const messageBox = document.querySelector(".message-box");
-const messageText = document.querySelector(".message-text");
+const messageLog = document.querySelector(".message-log");
 
 // Buttons
 const rotateButton = document.querySelector(".button-rotate");
@@ -227,17 +227,22 @@ function receiveShot(cell) {
 		showMessage("Yes, " + pronoun + " " + grammar.positive.toLowerCase() + "!");
 		if (isShipSunk(shipIndex)) {
 			sinkShip(shipIndex);
-			setTimeout(() => showMessage("You sank my " + ships[shipIndex].name + "!"), 1000);
+			showMessage("You sank my " + ships[shipIndex].name + "!");
 			if (allShipsSunk()) {
 				endGame();
-				setTimeout(() => showMessage("You sank all my ships!"), 3500);
+				showMessage("You sank all my ships!");
 			}
 		}
 	}
 }
 
 function showMessage(text) {
-	messageText.textContent = text;
+	const newLine = document.createElement("p");
+	newLine.classList.add("message-line");
+
+	newLine.append(text);
+	messageLog.append(newLine);
+	messageLog.scrollTo({ top: messageLog.scrollHeight, behavior: "smooth" });
 }
 
 // Places a "hit" or "miss" peg depending on the result of receiveShot()
@@ -410,11 +415,10 @@ function selectShip() {
 // Re-enable reset button to allow resetting the game
 function endGame() {
 	gamePhase = "finished";
-	setTimeout(endPhase, 7500);
+	endPhase();
 }
 
 function endPhase() {
-	messageBox.classList.add("hidden");
 	resetButton.disabled = false;
 	resetButton.classList.remove("hidden");
 }

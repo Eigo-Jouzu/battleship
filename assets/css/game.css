@@ -280,6 +280,44 @@ html {
 	border-radius: 10%;
 }
 
+/* Message Box */
+.message-box {
+	padding: 0.5rem;
+	justify-self: end;
+	background-color: beige;
+	border: rgba(128, 128, 128, 0.7) solid 0.2rem;
+	box-shadow: 0 0 0.5rem;
+	grid-column: 1;
+
+	&.hidden {
+		display: none;
+	}
+}
+
+.message-log {
+	padding: 0.6rem;
+	overflow-y: auto;
+	height: 6rem;
+	width: 350px;
+	max-width: 100%;
+	overscroll-behavior: contain;
+	-webkit-mask-image: linear-gradient(to bottom, transparent, black 1.5rem);
+	mask-image: linear-gradient(to bottom, transparent, black 1.5rem);
+}
+
+.message-line {
+	font-size: 1.5rem;
+	font-weight: 600;
+	margin: 0;
+	transform-origin: left;
+	transition-duration: 0.3s;
+
+	&:not(:last-child) {
+		opacity: 0.4;
+		transform: scale(0.87);
+	}
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
 
@@ -289,7 +327,7 @@ html {
 	.button-rotate>img.vertical,
 	.button-reset,
 	.message-box,
-	.message-text {
+	.message-log {
 		transition-duration: 0.01s;
 	}
 }
