@@ -143,7 +143,6 @@ html {
 	opacity: 1;
 	color: #000000;
 	border: #000000 solid 2px;
-	touch-action: manipulation;
 	box-shadow: 0 5px #999;
 	transition-duration: 0.1s;
 
