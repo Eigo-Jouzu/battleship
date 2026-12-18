@@ -102,17 +102,33 @@ html {
 	width: 3.5rem;
 }
 
-.ship-selected .ship-square {
-	background-color: hsla(234, 59%, 41%, 0.75);
-}
-
-.ship-placed {
-	background-color: hsl(235, 82%, 50%);
+.ship-selected {
+	filter: brightness(90%);
 }
 
 .ship-used {
 	opacity: 0.3;
 	pointer-events: none;
+}
+
+[data-ship-index="0"] {
+	background-color: hsl(180, 100%, 38%);
+}
+
+[data-ship-index="1"] {
+	background-color: hsl(31, 82%, 50%);
+}
+
+[data-ship-index="2"] {
+	background-color: hsl(315, 100%, 38%);
+}
+
+[data-ship-index="3"] {
+	background-color: hsl(58, 100%, 57%);
+}
+
+[data-ship-index="4"] {
+	background-color: hsl(223, 100%, 55%);
 }
 
 /* Markers */
