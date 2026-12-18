@@ -125,10 +125,6 @@ html {
 	background-color: hsl(245, 100%, 19%);
 }
 
-.selected-opponent {
-	background-color: hsla(268, 59%, 41%, 0.75);
-}
-
 /* Buttons */
 .button-wrapper {
 	padding-top: 0.5rem;

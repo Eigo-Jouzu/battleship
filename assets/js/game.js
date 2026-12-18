@@ -340,7 +340,16 @@ function sinkCell(cell) {
 // Mark locations of shots against opponent
 function selectOpponentCell() {
 	if (gamePhase === "playing") {
-		this.classList.toggle("selected-opponent");
+		const pegClasses = this.classList;
+		if (pegClasses.contains("miss")) {
+			pegClasses.remove("miss");
+			pegClasses.add("hit");
+		}
+		else if (pegClasses.contains("hit")) {
+			pegClasses.remove("hit");
+		} else {
+			pegClasses.add("miss");
+		}
 	}
 }
 
