@@ -235,6 +235,10 @@ html {
 }
 
 /* Reset modal */
+dialog:focus-visible {
+	outline: none;
+}
+
 #reset-dialog {
 	padding: 0;
 	transition:
