@@ -133,17 +133,18 @@ html {
 
 /* Markers */
 .hit {
-	background-color: hsla(0, 59%, 41%, 0.75);
-	-webkit-mask-image: radial-gradient(circle, black 50%, rgba(0, 0, 0, 0.5) 50%);
-	mask-image: radial-gradient(circle, black 50%, rgba(0, 0, 0, 0.5) 50%);
+	background-color: hsl(0, 59%, 41%);
+	background-image: radial-gradient(circle closest-side, hsl(0, 80%, 50%), transparent 72%);
 }
 
 .miss {
 	background-color: hsl(235, 40%, 75%);
+	background-image: radial-gradient(circle closest-side, hsl(235, 80%, 70%), transparent 72%);
 }
 
 .sunk {
 	background-color: hsl(245, 100%, 19%);
+	background-image: radial-gradient(circle closest-side, hsl(245, 100%, 35%), transparent 72%);
 }
 
 /* Buttons */
