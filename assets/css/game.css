@@ -177,6 +177,7 @@ html {
 		filter: brightness(90%);
 		box-shadow: 0 2.5px #666;
 		transform: translateY(2.5px);
+		transition: none;
 	}
 
 	&:disabled {
