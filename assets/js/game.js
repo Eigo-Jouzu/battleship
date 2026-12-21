@@ -220,10 +220,10 @@ function receiveShot(cell) {
 	const pronoun = people[Number(cell.dataset.col) - 1].pronoun;
 
 	if (!hasShip) {
-		placePeg(cell, "miss");
+		setPeg(cell, "miss");
 		showMessage("No, " + pronoun + " " + grammar.negative.toLowerCase() + "!");
 	} else {
-		placePeg(cell, "hit");
+		setPeg(cell, "hit");
 		showMessage("Yes, " + pronoun + " " + grammar.positive.toLowerCase() + "!");
 		if (isShipSunk(shipIndex)) {
 			sinkShip(shipIndex);
@@ -243,11 +243,6 @@ function showMessage(text) {
 	newLine.append(text);
 	messageLog.append(newLine);
 	messageLog.scrollTo({ top: messageLog.scrollHeight, behavior: "smooth" });
-}
-
-// Places a "hit" or "miss" peg depending on the result of receiveShot()
-function placePeg(cell, result) {
-	cell.classList.add(result);
 }
 
 // Checks for a hit or miss peg on the current cell
@@ -337,19 +332,33 @@ function sinkCell(cell) {
 	cell.classList.add("sunk");
 }
 
-// Mark locations of shots against opponent
+// Checks the existing peg state of a cell
+// Calls setPeg() depending on the current state
 function selectOpponentCell() {
 	if (gamePhase === "playing") {
 		const pegClasses = this.classList;
+
 		if (pegClasses.contains("miss")) {
-			pegClasses.remove("miss");
-			pegClasses.add("hit");
+			setPeg(this, "hit");
 		}
 		else if (pegClasses.contains("hit")) {
-			pegClasses.remove("hit");
+			setPeg(this, "");
 		} else {
-			pegClasses.add("miss");
+			setPeg(this, "miss");
 		}
+	}
+}
+
+// Removes all pegs
+// Then places a "hit" or "miss" peg (or no peg)
+// Depending on the current state passed to it
+function setPeg(cell, state) {
+	const pegClasses = cell.classList;
+
+	pegClasses.remove("hit", "miss");
+
+	if (state !== "") {
+		pegClasses.add(state);
 	}
 }
 
