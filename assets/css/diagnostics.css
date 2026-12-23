@@ -1,0 +1,62 @@
+body {
+	font-family: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', Arial, Helvetica, sans-serif;
+	color: #000000;
+	margin: 0.1rem;
+	-webkit-tap-highlight-color: transparent;
+	user-select: none
+}
+
+body,
+html {
+	overscroll-behavior: none;
+}
+
+/* Logs */
+.env,
+.log {
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+/* Buttons */
+.button-wrapper {
+	padding-top: 0.5rem;
+	display: flex;
+	justify-content: center;
+	gap: 3rem;
+}
+
+.button-start,
+.button-camera,
+.button-clear {
+	padding: 0.5rem;
+	min-width: 5rem;
+	min-height: 5rem;
+	margin-inline: auto;
+	color: #000000;
+	border: #000000 solid 2px;
+	border-radius: 50%;
+	box-shadow: 0 5px #999;
+	transition: filter 0.2s, transform 0.2s, box-shadow 0.2s;
+	touch-action: manipulation;
+
+	&:active:not(:disabled) {
+		filter: brightness(90%);
+		box-shadow: 0 2.5px #666;
+		transform: translateY(2.5px);
+		transition: none;
+	}
+
+	&:disabled {
+		background-color: rgb(128, 128, 128);
+		pointer-events: none;
+	}
+
+	>img {
+		color: #000000;
+		pointer-events: none;
+		-webkit-touch-callout: none;
+		-webkit-user-select: none;
+		user-select: none;
+	}
+}
